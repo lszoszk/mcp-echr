@@ -36,6 +36,8 @@ number, § number, date) and the `case_id` needed to chain into the next tool.
 - **Claude Code:** `claude mcp add --transport http echr https://150.254.115.204/echr-api/mcp -s user`
 - Any other MCP client that supports remote (HTTP) servers: the same address.
 
+**What the hosted connector records:** for each request, the time, the client's name and version (as it sends them when it connects), the tool called, the names of its arguments, the filters (articles, States, dates…), the case id asked for, and a short hash and the length of the search text — not the text itself, and no IP address. The log is used to count how the connector is used (`scripts/usage-summary.mjs`).
+
 The local install below is for running the server yourself.
 
 ## Skill: ECtHR research
@@ -104,6 +106,8 @@ Any MCP client that can launch a stdio server works: the command is
 | `ECHR_API_KEY` | *(none)* | Sent as `X-API-Key` if set |
 | `ECHR_INSECURE_TLS` | `0` | `1` accepts an untrusted certificate (only for a self-hosted API behind a self-signed cert); scoped to this server's own HTTPS agent |
 | `ECHR_TIMEOUT_MS` | `45000` | Cold full-text queries can take ~15 s; warm ~1.5 s |
+| `MCP_USAGE_LOG` | *(stdout)* | HTTP server only: JSON-lines file for the usage log, one line per request |
+| `MCP_LOG_QUERY_TEXT` | `0` | HTTP server only: `1` also stores the first 200 characters of search text |
 
 ## Test
 
