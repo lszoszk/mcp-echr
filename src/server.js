@@ -177,7 +177,7 @@ const ok = (text) => ({ content: [{ type: 'text', text }] });
 const fail = (text) => ({ isError: true, content: [{ type: 'text', text }] });
 
 export function buildServer() {
-  const server = new McpServer({ name: 'mcp-echr', version: '0.3.0' });
+  const server = new McpServer({ name: 'mcp-echr', version: '0.4.0' });
 
   server.registerTool(
     'echr_search',
