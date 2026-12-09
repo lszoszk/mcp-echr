@@ -1,6 +1,6 @@
 # mcp-echr
 
-[![MCP](https://img.shields.io/badge/MCP-Server-blue)](https://modelcontextprotocol.io) [![Node](https://img.shields.io/badge/Node-18%2B-brightgreen)](https://nodejs.org) [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue.svg)](LICENSE)
+[![MCP](https://img.shields.io/badge/MCP-Server-blue)](https://modelcontextprotocol.io) [![Node](https://img.shields.io/badge/Node-18%2B-brightgreen)](https://nodejs.org) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 Model Context Protocol server for **European Court of Human Rights case law**:
 paragraph-level search over the ~20,000 judgments of
@@ -138,9 +138,9 @@ including the error path.
 
 ## Licence
 
-Code: [PolyForm Noncommercial 1.0.0](LICENSE) — research, education,
-non-profit and personal use are permitted; commercial use needs a separate
-licence. The judgments and metadata the server returns are © Council of Europe /
+Code: [Apache License 2.0](LICENSE) (see also [`NOTICE`](NOTICE)). Versions
+published before 9 December 2026 were licensed under PolyForm Noncommercial
+1.0.0. The judgments and metadata the server returns are © Council of Europe /
 European Court of Human Rights and are reused under the Court's terms for HUDOC
 content; the HUDOC Researcher curated dataset is licensed CC BY-NC-SA 4.0.
 

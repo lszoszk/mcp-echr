@@ -20,5 +20,5 @@
     "zod": "^3.23.8"
   },
   "author": "Łukasz Szoszkiewicz",
-  "license": "SEE LICENSE IN LICENSE"
+  "license": "Apache-2.0"
 }
