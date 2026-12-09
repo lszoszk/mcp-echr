@@ -1,6 +1,6 @@
 # mcp-echr
 
-[![MCP](https://img.shields.io/badge/MCP-Server-blue)](https://modelcontextprotocol.io) [![Node](https://img.shields.io/badge/Node-18%2B-brightgreen)](https://nodejs.org) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![MCP](https://img.shields.io/badge/MCP-Server-blue)](https://modelcontextprotocol.io) [![Node](https://img.shields.io/badge/Node-18%2B-brightgreen)](https://nodejs.org) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25004437.svg)](https://doi.org/10.5281/zenodo.25004437)
 
 Model Context Protocol server for **European Court of Human Rights case law**:
 paragraph-level search over the ~20,000 judgments of
@@ -135,6 +135,12 @@ including the error path.
 - HUDOC (https://hudoc.echr.coe.int) is the authoritative source of every
   judgment: check a passage there before relying on it. This is an independent
   research tool, not affiliated with the Court, and not legal advice.
+
+## Cite
+
+> Szoszkiewicz, Ł., & Marcisz, S. (2026). *mcp-echr* (v0.4.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25004437
+
+Machine-readable citation metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## Licence
 

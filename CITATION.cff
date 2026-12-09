@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "mcp-echr: MCP server for European Court of Human Rights case law (HUDOC Researcher)"
+message: "If this server supports your research, please cite the software. Cite the judgments themselves by case name, application number and paragraph."
+type: software
+authors:
+  - family-names: "Szoszkiewicz"
+    given-names: "Łukasz"
+    email: "l.szoszkiewicz@amu.edu.pl"
+    affiliation: "Adam Mickiewicz University, Poznań"
+    orcid: "https://orcid.org/0000-0001-6671-2893"
+  - family-names: "Marcisz"
+    given-names: "Sebastian"
+    affiliation: "Adam Mickiewicz University, Poznań"
+abstract: "A Model Context Protocol server for European Court of Human Rights case law: paragraph-level search, verbatim quotes with § numbers, and the citation graph, served from the HUDOC Researcher corpus."
+keywords:
+  - "Model Context Protocol"
+  - "human rights"
+  - "European Court of Human Rights"
+  - "legal information retrieval"
+  - "research software"
+license: "Apache-2.0"
+repository-code: "https://github.com/lszoszk/mcp-echr"
+version: "0.4.0"
+doi: "10.5281/zenodo.25004437"
+date-released: "2026-12-09"
