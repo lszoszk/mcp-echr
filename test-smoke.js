@@ -11,6 +11,7 @@ const show = (label, r, n = 700) =>
 
 const tools = await client.listTools();
 console.log('TOOLS:', tools.tools.map((t) => t.name).join(', '));
+if (!tools.tools.every((t) => t.title && t.annotations?.readOnlyHint === true)) throw new Error('a tool has no title or read-only hint');
 
 show('echr_stats', await client.callTool({ name: 'echr_stats', arguments: {} }), 400);
 

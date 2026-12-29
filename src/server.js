@@ -180,6 +180,9 @@ const fail = (text) => ({ isError: true, content: [{ type: 'text', text }] });
 // server's memory during validation (GHSA-46jr-4wx8-v453, GHSA-mrhx-c7xc-m3w5); updating the SDK alone does not set it.
 const MAX_INPUT_ELEMENTS = 1000;
 
+// Every tool only reads a closed corpus; clients use these hints to decide when to ask the user first.
+const READ_ONLY = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
+
 export function buildServer() {
   const server = new McpServer({ name: 'mcp-echr', version: '0.4.0' }, { maxToolInputElements: MAX_INPUT_ELEMENTS });
 
@@ -187,6 +190,7 @@ export function buildServer() {
     'echr_search',
     {
       title: 'Search ECtHR case law',
+      annotations: READ_ONLY,
       description:
         'Full-text search over the paragraph-level corpus of European Court of Human Rights judgments and decisions (~20,000 cases, ~2M paragraphs, HUDOC-derived). Returns verbatim paragraphs with a Strasbourg-style citation (case name, application number, § number, date). Ranking is BM25F with the case title and HUDOC keywords boosted. Supports phrase queries in double quotes, e.g. "necessary in a democratic society". Use group="paragraph" when you want the single best paragraphs across all cases; the default group="case" clusters hits under each judgment. This corpus is ECtHR only — for UN treaty-body material use the unhrdb tools instead.',
       inputSchema: {
@@ -237,6 +241,7 @@ export function buildServer() {
     'echr_get_case',
     {
       title: 'Get an ECtHR case record',
+      annotations: READ_ONLY,
       description:
         'Fetch the full metadata record for one ECtHR case by its HUDOC id (e.g. "001-72346"): case name, application number, ECLI, date, respondent State, importance level, the Court\'s conclusion, the articles found violated / not violated, HUDOC keywords, and how many cases it cites and is cited by. Returns metadata only — use echr_get_paragraphs for the judgment text. Get case_ids from echr_search.',
       inputSchema: {
@@ -269,6 +274,7 @@ export function buildServer() {
     'echr_get_paragraphs',
     {
       title: 'Get the text of an ECtHR judgment',
+      annotations: READ_ONLY,
       description:
         'Retrieve the verbatim text of an ECtHR judgment, paragraph by paragraph, each with its printed § number ready to cite. Filter to specific sections (e.g. only "Merits", or only "Separate Opinion") or to a § range, so you can read the Court\'s reasoning without pulling a 300-paragraph judgment into context. Use after echr_search or echr_get_case has given you a case_id.',
       inputSchema: {
@@ -328,6 +334,7 @@ export function buildServer() {
       name,
       {
         title,
+        annotations: READ_ONLY,
         description,
         inputSchema: {
           case_id: z.string().min(1).describe('HUDOC case id, e.g. "001-72346".'),
@@ -370,6 +377,7 @@ export function buildServer() {
     'echr_facets',
     {
       title: 'List available ECtHR filter values',
+      annotations: READ_ONLY,
       description:
         'List the valid filter values for echr_search — Convention articles, respondent States, judgment sections, importance levels, originating bodies, document types and the corpus date range, each with a case count. Call this before filtering if you are unsure how a State or article is spelled (e.g. "Türkiye" vs "Turkey"). Pass a query to scope the counts to that search.',
       inputSchema: {
@@ -405,6 +413,7 @@ export function buildServer() {
     'echr_stats',
     {
       title: 'ECtHR corpus statistics',
+      annotations: READ_ONLY,
       description: 'Report the size and coverage of the indexed ECtHR corpus — total cases, paragraphs, States and the date span. Use to check what the index actually contains before relying on a negative search result.',
       inputSchema: {},
     },
