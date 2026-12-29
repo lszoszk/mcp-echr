@@ -176,8 +176,12 @@ const langParam = (language) => (language === 'fr' ? 'fr' : undefined);
 const ok = (text) => ({ content: [{ type: 'text', text }] });
 const fail = (text) => ({ isError: true, content: [{ type: 'text', text }] });
 
+// Cap on array elements and object keys in one tool call. Without it one request can exhaust the
+// server's memory during validation (GHSA-46jr-4wx8-v453, GHSA-mrhx-c7xc-m3w5); updating the SDK alone does not set it.
+const MAX_INPUT_ELEMENTS = 1000;
+
 export function buildServer() {
-  const server = new McpServer({ name: 'mcp-echr', version: '0.4.0' });
+  const server = new McpServer({ name: 'mcp-echr', version: '0.4.0' }, { maxToolInputElements: MAX_INPUT_ELEMENTS });
 
   server.registerTool(
     'echr_search',
